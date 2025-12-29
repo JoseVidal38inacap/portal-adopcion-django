@@ -12,6 +12,7 @@ urlpatterns = [
     path("", include("adopciones.urls")),  # <-- esto hace que "/" muestre el listado
     path("api/", include(router.urls)),
     path("login/", auth_views.LoginView.as_view(template_name="auth/login.html"), name="login"),
+    path("nuam/login/", auth_views.LoginView.as_view(template_name="auth/login.html")),
     path("logout/", auth_views.LogoutView.as_view(next_page="mascota_list"), name="logout"),
 ]
 
