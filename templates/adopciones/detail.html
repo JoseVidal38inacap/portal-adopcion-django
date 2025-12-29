@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Detalle - {{ m.nombre }}{% endblock %}
+
+{% block content %}
+  <h1 class="h1">{{ m.nombre }}</h1>
+  <p class="p">Detalle de la mascota</p>
+
+  <div style="display:grid; gap:16px; justify-items:center;">
+    {% if m.imagen %}
+      <img src="{{ m.imagen.url }}"
+           alt="foto {{ m.nombre }}"
+           style="width:min(520px, 95%);
+                  border-radius:18px;
+                  object-fit:cover;
+                  box-shadow:0 20px 40px rgba(0,0,0,.5);">
+    {% else %}
+      <div class="small">Sin foto</div>
+    {% endif %}
+
+    <div style="display:grid; gap:10px; width:min(700px, 95%);">
+      <div class="actions" style="justify-content:center; margin:0;">
+        <span class="estado {{ m.estado }}">{{ m.estado|capfirst }}</span>
+      </div>
+
+      <table class="table">
+        <tr>
+          <th>Raza</th>
+          <td>{{ m.raza|default:"—" }}</td>
+        </tr>
+        <tr>
+          <th>Edad</th>
+          <td>{{ m.edad }}</td>
+        </tr>
+        <tr>
+          <th>Descripción</th>
+          <td>{{ m.descripcion|default:"—" }}</td>
+        </tr>
+      </table>
+
+      <div class="actions">
+        <a class="btn" href="{% url 'mascota_list' %}">Volver</a>
+        {% if user.is_authenticated %}
+          <a class="btn" href="{% url 'mascota_update' m.id %}">Editar</a>
+          <a class="btn danger" href="{% url 'mascota_delete' m.id %}">Eliminar</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

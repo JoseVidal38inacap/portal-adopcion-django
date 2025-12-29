@@ -31,16 +31,36 @@
       <tr>
         <td>
           {% if m.imagen %}
-            <img src="{{ m.imagen.url }}" alt="foto {{ m.nombre }}" style="width:64px;height:64px;object-fit:cover;border-radius:12px;">
+            <a href="#img{{ m.id }}">
+  <img src="{{ m.imagen.url }}" 
+       alt="foto {{ m.nombre }}" 
+       style="width:64px;height:64px;object-fit:cover;border-radius:12px;cursor:pointer;">
+</a>
+
+<div id="img{{ m.id }}" class="modal">
+  <a href="#">
+    <img src="{{ m.imagen.url }}" alt="foto {{ m.nombre }}">
+  </a>
+</div>
+
           {% else %}
             <span class="small">Sin foto</span>
           {% endif %}
         </td>
         <td>{{ m.id }}</td>
-        <td><strong>{{ m.nombre }}</strong></td>
+        <td>
+  <a href="{% url 'mascota_detail' m.id %}">
+    <strong>{{ m.nombre }}</strong>
+  </a>
+</td>
+
         <td>{{ m.raza }}</td>
         <td>{{ m.edad }}</td>
-        <td>{{ m.estado }}</td>
+<td>
+  <span class="estado {{ m.estado }}">
+    {{ m.estado|capfirst }}
+  </span>
+</td>
         <td>
           {% if user.is_authenticated %}
             <a class="btn" href="{% url 'mascota_update' m.id %}">Editar</a>
