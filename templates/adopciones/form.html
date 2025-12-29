@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Formulario Mascota</title></head>
+  <body>
+    <h1>{{ view.object|default:'Nueva Mascota' }}</h1>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Guardar</button>
+      <a href="{% url 'mascota_list' %}">Volver</a>
+    </form>
+  </body>
+</html>
