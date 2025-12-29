@@ -1,13 +1,17 @@
-<!doctype html>
-<html>
-  <head><meta charset="utf-8"><title>Formulario Mascota</title></head>
-  <body>
-    <h1>{{ view.object|default:'Nueva Mascota' }}</h1>
-    <form method="post" enctype="multipart/form-data">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit">Guardar</button>
-      <a href="{% url 'mascota_list' %}">Volver</a>
-    </form>
-  </body>
-</html>
+{% extends "base.html" %}
+{% block title %}Formulario de Mascota{% endblock %}
+
+{% block content %}
+  <h1 class="h1">Formulario de Mascota</h1>
+  <p class="p">Completa los datos y guarda.</p>
+
+  <form class="form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <div class="actions">
+      <button class="btn success" type="submit">Guardar</button>
+      <a class="btn" href="{% url 'mascota_list' %}">Volver</a>
+    </div>
+  </form>
+{% endblock %}
